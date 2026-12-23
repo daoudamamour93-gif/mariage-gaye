@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariage Royal de M. & Mme GAYE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a24b;
+      --gold-light: #f0d78c;
+      --gold-dark: #8c6b23;
+      --cream: #fcf9f2;
+      --ivory: #fffdf8;
+      --ink: #2c2218;
+      --muted: #6e5a44;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      background:
+        radial-gradient(circle at top, rgba(240, 215, 140, 0.25), transparent 55%),
+        radial-gradient(circle at bottom, rgba(201, 162, 75, 0.18), transparent 60%),
+        #f4ecdc;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Overlay d'ouverture */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at center, #fffdf7 0%, #efe3c8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .seal {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cinzel", serif;
+      font-size: 26px;
+      color: var(--gold-dark);
+      background: linear-gradient(145deg, #fffdf5, #ead9b1);
+      box-shadow: 0 10px 30px rgba(140, 107, 35, 0.25), inset 0 0 0 4px rgba(201, 162, 75, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .overlay .subtitle {
+      font-family: "Cinzel", serif;
+      letter-spacing: 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .overlay h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: 48px;
+      font-weight: 400;
+      margin: 10px 0 8px;
+      color: var(--ink);
+    }
+
+    .overlay p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 0 24px;
+    }
+
+    /* Carte principale */
+    .card-wrapper {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark), var(--gold-light));
+      border-radius: 26px;
+      box-shadow: 0 22px 55px rgba(60, 42, 18, 0.2);
+    }
+
+    .card {
+      position: relative;
+      background: var(--ivory);
+      border-radius: 18px;
+      padding: 38px 26px 32px;
+      text-align: center;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      overflow: hidden;
+    }
+
+    /* Ornements d'angle */
+    .corner {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border: 2px solid var(--gold);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .corner.tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+    .corner.tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+    .corner.bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+    .corner.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+    .crown {
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .tag {
+      font-family: "Cinzel", serif;
+      letter-spacing: 3px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .divider {
+      width: 120px;
+      height: 1px;
+      margin: 14px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    h2.names {
+      font-family: "Great Vibes", cursive;
+      font-size: 52px;
+      font-weight: 400;
+      margin: 8px 0 6px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .lead {
+      font-size: 19px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    /* Compte à rebours */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .cd-box {
+      background: #f8f1e2;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .cd-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* Date & Adresse cliquable */
+    .info-box {
+      background: #fcf6e9;
+      border: 1px solid rgba(201, 162, 75, 0.4);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .address-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(180deg, #fffdf8, #f7edd6);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .address-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(140, 107, 35, 0.18);
+    }
+
+    .address-title {
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .address-text {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .map-hint {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      background: rgba(201, 162, 75, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Audio controls */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 20px;
+      padding: 10px 14px;
+      background: #f6efe0;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.35);
+    }
+
+    .btn {
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c9a24b, #8c6b23);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(140, 107, 35, 0.3);
+    }
+
+    .btn-soft {
+      background: transparent;
+      color: var(--gold-dark);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      accent-color: var(--gold-dark);
+      width: 90px;
+    }
+
+    /* RSVP */
+    .rsvp-box {
+      text-align: left;
+      background: #fcf6e9;
+      border: 1px solid rgba(201, 162, 75, 0.4);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 8px;
+    }
+
+    .rsvp-box h3 {
+      margin: 0 0 12px;
+      text-align: center;
+      font-family: "Cinzel", serif;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      background: #fffdf8;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .rsvp-actions {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .rsvp-actions .btn { width: 100%; }
+
+    .confirm-msg {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 16px;
+      color: #2f5e39;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Écran d'ouverture -->
+  <div class="overlay" id="gate">
+    <div class="seal">M&amp;G</div>
+    <div class="subtitle">Invitation Royale</div>
+    <h1>M. &amp; Mme GAYE</h1>
+    <p>Touchez le bouton ci-dessous pour ouvrir la carte et lancer la douce mélodie.</p>
+    <button class="btn btn-primary" onclick="openInvitation()">♪ Ouvrir l’invitation</button>
+  </div>
+
+  <!-- Carte principale -->
+  <div class="card-wrapper">
+    <main class="card">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div class="crown">♛</div>
+      <div class="tag">Célébration de Mariage</div>
+      <div class="divider"></div>
+
+      <h2 class="names">M. &amp; Mme GAYE</h2>
+      <p class="lead">ont l’honneur et la joie de vous convier à célébrer leur union.</p>
+
+      <!-- Compte à rebours -->
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Jours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Heures</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Min</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Sec</span></div>
+      </div>
+
+      <!-- Date -->
+      <div class="info-box">
+        <strong>📅 Vendredi 1er Janvier 2027</strong>
+      </div>
+
+      <!-- Adresse cliquable Google Maps -->
+      <a class="address-link"
+         href="https://www.google.com/maps/search/?api=1&query=Nassim+Residence+Menara+2+Imm+13+Casablanca"
+         target="_blank"
+         rel="noopener noreferrer">
+        <div class="address-title">📍 Lieu de la cérémonie</div>
+        <div class="address-text">Nassim, Résidence Menara 2, Imm. 13<br />Casablanca</div>
+        <span class="map-hint">Voir l’itinéraire sur Google Maps ↗</span>
+      </a>
+
+      <!-- Contrôle audio -->
+      <div class="audio-bar">
+        <button class="btn btn-soft" id="musicBtn" onclick="toggleMusic()">♫ Musique : ON</button>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.35" oninput="setVolume(this.value)" />
+      </div>
+
+      <!-- Formulaire RSVP -->
+      <section class="rsvp-box">
+        <h3>Confirmer votre présence</h3>
+        <form onsubmit="sendRSVP(event)">
+          <div class="field">
+            <label for="guestName">Nom &amp; Prénom</label>
+            <input type="text" id="guestName" required placeholder="Ex : Amine Benali" />
+          </div>
+          <div class="field">
+            <label for="guestCount">Nombre de personnes</label>
+            <select id="guestCount">
+              <option value="1">1 personne</option>
+              <option value="2">2 personnes</option>
+              <option value="3">3 personnes</option>
+              <option value="4">4 personnes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guestMsg">Un mot pour les mariés (optionnel)</label>
+            <textarea id="guestMsg" rows="2" placeholder="Tous mes vœux de bonheur..."></textarea>
+          </div>
+          <div class="rsvp-actions">
+            <button type="submit" class="btn btn-primary">✓ Confirmer via WhatsApp</button>
+          </div>
+          <div class="confirm-msg" id="confirmMsg">Merci ! Votre confirmation est prête sur WhatsApp.</div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Remplacez par votre numéro WhatsApp (format international sans +)
+	◦	    const WHATSAPP_NUMBER = "‪+212 775‑802139‬";
+
+    // --- Compte à rebours ---
+    const targetDate = new Date("2027-01-01T18:00:00").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // --- Mélodie douce piano / harpe (Web Audio API) ---
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+    let loopTimer = null;
+
+    const melody = [
+      261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 392.00,
+      293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 293.66, 349.23,
+      246.94, 293.66, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66,
+      261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 261.63, 196.00
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById("volumeSlider").value);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playNote(freq, startTime, duration) {
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.exponentialRampToValueAtTime(0.32, startTime + 0.06);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(noteGain);
+      noteGain.connect(masterGain);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    let step = 0;
+    function scheduleMusic() {
+      if (!isPlaying || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      playNote(melody[step % melody.length], now, 1.1);
+      if (step % 4 === 0) {
+        playNote(melody[step % melody.length] / 2, now, 2.0);
+      }
+      step++;
+      loopTimer = setTimeout(scheduleMusic, 520);
+    }
+
+    function openInvitation() {
+      document.getElementById("gate").classList.add("hidden");
+      initAudio();
+      isPlaying = true;
+      document.getElementById("musicBtn").textContent = "♫ Musique : ON";
+      scheduleMusic();
+    }
+
+    function toggleMusic() {
+      initAudio();
+      const btn = document.getElementById("musicBtn");
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(loopTimer);
+        btn.textContent = "♪ Musique : PAUSE";
+      } else {
+        isPlaying = true;
+        btn.textContent = "♫ Musique : ON";
+        scheduleMusic();
+      }
+    }
+
+    function setVolume(val) {
+      if (masterGain) masterGain.gain.value = parseFloat(val);
+    }
+
+    // --- Envoi RSVP sur WhatsApp ---
+    function sendRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const count = document.getElementById("guestCount").value;
+      const msg = document.getElementById("guestMsg").value.trim();
+      let text = `Bonjour, je confirme ma présence au mariage de M. & Mme GAYE le 01/01/2027.\nNom : ${name}\nPersonnes : ${count}`;
+      if (msg) text += `\nMessage : ${msg}`;
+      document.getElementById("confirmMsg").style.display = "block";
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
